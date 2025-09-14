@@ -6,176 +6,701 @@
     <title>Hướng Dẫn Sử Dụng Hệ Thống Photo Booth</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            margin: 0;
-            padding: 20px;
-            background-color: #f4f4f4;
-        }
-        .container {
-            max-width: 800px;
+            max-width: 1200px;
             margin: 0 auto;
-            background: #fff;
             padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        }
-        h1, h2, h3 {
             color: #333;
         }
-        h1 {
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
             text-align: center;
+            margin-bottom: 30px;
         }
-        ul, ol {
-            margin: 10px 0;
-            padding-left: 20px;
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .toc {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 30px;
+        }
+        .toc h2 {
+            color: #667eea;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 8px 0;
+        }
+        .toc a {
+            color: #495057;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .toc a:hover {
+            background: #667eea;
+            color: white;
+        }
+        .section {
+            margin-bottom: 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .section h2 {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .section h3 {
+            color: #495057;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        .section h4 {
+            color: #6c757d;
+            margin-top: 20px;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 5px solid #ffc107;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .warning {
+            background: #f8d7da;
+            padding: 15px;
+            border-left: 5px solid #dc3545;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .info {
+            background: #d1ecf1;
+            padding: 15px;
+            border-left: 5px solid #17a2b8;
+            border-radius: 5px;
+            margin: 15px 0;
         }
         .image-placeholder {
-            background-color: #ddd;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
+            background: #e9ecef;
+            border: 2px dashed #6c757d;
+            padding: 20px;
+            text-align: center;
+            border-radius: 5px;
+            margin: 20px 0;
+            color: #6c757d;
             font-style: italic;
-            color: #555;
+        }
+        .status-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .status-table th, .status-table td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+        }
+        .status-table th {
+            background: #667eea;
+            color: white;
+        }
+        .status-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .config-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .config-list ul {
+            margin: 0;
+        }
+        .config-list li {
+            margin: 8px 0;
+            padding-left: 10px;
+        }
+        .role-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .role-table th, .role-table td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: center;
+        }
+        .role-table th {
+            background: #495057;
+            color: white;
+        }
+        .role-table .yes {
+            background: #d4edda;
+            color: #155724;
+            font-weight: bold;
+        }
+        .role-table .no {
+            background: #f8d7da;
+            color: #721c24;
+            font-weight: bold;
         }
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="header">
         <h1>Hướng Dẫn Sử Dụng Hệ Thống Photo Booth</h1>
-        <p>Tài liệu này cung cấp tổng quan và hướng dẫn chi tiết cho người dùng cuối của hệ thống Photo Booth, bao gồm hai thành phần chính: hệ thống quản lý trên web và ứng dụng Android chạy trên các máy Photo Booth.</p>
+        <p>Tài liệu hướng dẫn chi tiết cho người dùng cuối</p>
+    </div>
 
-        <h2>Tổng Quan Hệ Thống</h2>
-        <p>Hệ thống Photo Booth được thiết kế để quản lý nhiều máy Photo Booth tại các cửa hàng (gọi là tenant). Mỗi cửa hàng hoạt động độc lập, đảm bảo dữ liệu không bị lẫn lộn hoặc rò rỉ giữa các cửa hàng. Hệ thống bao gồm:</p>
+    <div class="toc">
+        <h2>📋 Mục Lục</h2>
         <ul>
-            <li><strong>Hệ thống quản lý trên web:</strong> Nền tảng tập trung cho quản lý và nhân viên cửa hàng quản lý máy Photo Booth, tài nguyên và tài khoản người dùng.</li>
-            <li><strong>Ứng dụng Android trên máy Photo Booth:</strong> Ứng dụng chạy trên các máy Photo Booth để chụp ảnh, áp dụng cài đặt và đồng bộ với máy chủ.</li>
-        </ul>
-
-        <h2>Vai Trò Người Dùng</h2>
-        <p>Hệ thống hỗ trợ ba vai trò người dùng:</p>
-        <ul>
-            <li><strong>Admin:</strong> Quản lý toàn bộ hệ thống trên tất cả các cửa hàng.</li>
-            <li><strong>Manager:</strong> Quản lý một cửa hàng cụ thể, bao gồm máy Photo Booth, tài nguyên và người dùng.</li>
-            <li><strong>Employee:</strong> Thực hiện các công việc vận hành trong cửa hàng với quyền truy cập bị hạn chế vào một số chức năng quản lý.</li>
-        </ul>
-
-        <h2>Các Chức Năng Chính</h2>
-
-        <h3>I. Quản Lý Máy Photo Booth</h3>
-        <p>Mỗi cửa hàng có thể tích hợp và quản lý nhiều máy Photo Booth. Các tính năng chính bao gồm:</p>
-        <ol>
-            <li><strong>Tích hợp máy:</strong> Để thêm một máy Photo Booth mới, ứng dụng Android trên máy yêu cầu nhập mã code 6 chữ số, mã này do Manager lấy từ giao diện quản lý trên web.</li>
-            <li><strong>Thông tin máy:</strong> Mỗi máy được quản lý với các thông tin sau:
-                <ul>
-                    <li>ID do hệ thống sinh ngẫu nhiên.</li>
-                    <li>Tên có thể chỉnh sửa để dễ quản lý.</li>
-                    <li>Thông tin phần cứng và phần mềm (ví dụ: model, phiên bản Android).</li>
-                    <li>Thời gian kết nối cuối cùng tới máy chủ.</li>
-                    <li>Số lượng giấy in còn lại trong máy.</li>
-                </ul>
-            </li>
-            <li><strong>Trạng thái Online/Offline:</strong> Máy gửi yêu cầu báo Online tới máy chủ mỗi 5 phút. Nếu không có yêu cầu trong 15 phút, máy chủ chuyển trạng thái máy sang Offline.</li>
-            <li><strong>Trạng thái máy:</strong>
-                <ul>
-                    <li><strong>Active:</strong> Máy hoạt động bình thường (bao gồm cả trạng thái Online và Offline).</li>
-                    <li><strong>Revoked:</strong> Mỗi máy có token riêng, có hiệu lực 1 ngày kể từ khi cấp. Máy gửi yêu cầu làm mới token mỗi giờ. Nếu máy Offline quá 1 ngày và token hết hạn, máy sẽ bị đánh dấu là Revoked, không thể hoạt động hoặc nhận dữ liệu từ máy chủ, cần mã code 6 số để khôi phục trạng thái Active.</li>
-                    <li><strong>Inactive:</strong> Tương tự Revoked nhưng do Manager chủ động vô hiệu hóa máy.</li>
-                </ul>
-            </li>
-            <li><strong>Cài đặt máy:</strong> Cấu hình phần cứng có thể tùy chỉnh, bao gồm:
-                <ul>
-                    <li>Bật/tắt chức năng thanh toán (cho phép khách hàng sử dụng máy mà không cần thanh toán, ví dụ cho các sự kiện công cộng).</li>
-                    <li>Tải lên profile màu cho máy in của máy.</li>
-                </ul>
-            </li>
-        </ol>
-        <div class="image-placeholder">
-            [Chỗ dành sẵn cho ảnh: Ảnh chụp màn hình giao diện quản lý máy Photo Booth trên web, hiển thị danh sách các máy với ID, tên, trạng thái (Online/Offline, Active/Inactive/Revoked) và thông tin phần cứng.]
-        </div>
-
-        <h3>II. Cấu Hình Phiên Chụp Hình</h3>
-        <p>Manager có thể cấu hình cài đặt chung cho các máy Photo Booth để áp dụng cho các phiên chụp hình. Các cài đặt chỉ được cập nhật sau khi phiên chụp hoàn tất để tránh gián đoạn. Các cài đặt bao gồm:</p>
-        <ul>
-            <li><strong>skin_smoothing_strength:</strong> Độ làm mịn da (mặc định: 0, không làm mịn).</li>
-            <li><strong>timeout_frame_layout_selection:</strong> Thời gian khách hàng chọn bố cục ảnh (giây).</li>
-            <li><strong>timeout_topup:</strong> Thời gian khách hàng thực hiện thanh toán trước khi bắt đầu phiên chụp (giây).</li>
-            <li><strong>timeout_filter_selection:</strong> Thời gian khách hàng chọn bộ lọc (giây).</li>
-            <li><strong>timeout_take_photo:</strong> Thời gian chờ tạo dáng trước khi chụp (giây).</li>
-            <li><strong>timeout_confirm_photo:</strong> Thời gian để khách hàng xác nhận hoặc chụp lại ảnh (tối đa 3 lần, giây).</li>
-            <li><strong>timeout_editor:</strong> Thời gian chỉnh sửa ảnh đã chụp (giây).</li>
-            <li><strong>timeout_frame_selection:</strong> Thời gian chọn khung ảnh (giây).</li>
-        </ul>
-        <div class="image-placeholder">
-            [Chỗ dành sẵn cho ảnh: Ảnh chụp màn hình trang cấu hình phiên chụp trên giao diện web, hiển thị các trường nhập cho các cài đặt trên với nhãn và giá trị mặc định.]
-        </div>
-
-        <h3>III. Quản Lý Phiên Chụp Hình</h3>
-        <p>Mỗi phiên chụp hình được đồng bộ về máy chủ để quản lý. Các tính năng chính bao gồm:</p>
-        <ol>
-            <li><strong>Trạng thái phiên:</strong>
-                <ul>
-                    <li><strong>In_progress:</strong> Phiên đang diễn ra.</li>
-                    <li><strong>Finished:</strong> Phiên hoàn tất thành công.</li>
-                    <li><strong>Canceled:</strong> Phiên bị hủy.</li>
-                </ul>
-            </li>
-            <li><strong>Thông tin phiên:</strong> Bao gồm thời gian bắt đầu, thời lượng phiên, bố cục đã chọn, mã QR để khách hàng tải ảnh và danh sách ảnh đã chụp.</li>
-            <li><strong>In ảnh chủ động:</strong> Nhân viên có thể chọn ảnh và số lượng để in thêm theo yêu cầu của khách hàng.</li>
-        </ol>
-        <div class="image-placeholder">
-            [Chỗ dành sẵn cho ảnh: Ảnh chụp màn hình trang quản lý phiên chụp, hiển thị bảng các phiên với cột trạng thái, thời gian bắt đầu, thời lượng và bản xem trước mã QR.]
-        </div>
-
-        <h3>IV. Quản Lý Bố Cục Khung Ảnh (Frame Layout)</h3>
-        <p>Bố cục khung ảnh là các khung ảnh thô, không chứa thiết kế, định nghĩa vùng in ảnh. Các thuộc tính bao gồm:</p>
-        <ul>
-            <li><strong>Tên:</strong> Tên bố cục.</li>
-            <li><strong>Số lượng ảnh:</strong> Số lượng ảnh trong bố cục.</li>
-            <li><strong>Giá:</strong> Chi phí sử dụng bố cục.</li>
-            <li><strong>Is_cutting_layout:</strong> Bố cục có cắt đôi thành hai ảnh hay giữ nguyên.</li>
-            <li><strong>Ảnh xem trước:</strong> Ảnh hiển thị trên máy Photo Booth và được máy chủ sử dụng để xác định vị trí in ảnh. Yêu cầu:
-                <ul>
-                    <li>Vùng đặt ảnh chụp phải là các ô chữ nhật trong suốt hoàn toàn, không chồng lấn.</li>
-                    <li>Số lượng ô phải khớp với số lượng ảnh đã nhập.</li>
-                    <li>Các vùng khác (ví dụ: viền) phải là màu đặc.</li>
-                </ul>
-            </li>
-        </ul>
-        <div class="image-placeholder">
-            [Chỗ dành sẵn cho ảnh: Ảnh chụp màn hình trang quản lý bố cục khung ảnh, hiển thị form nhập thông tin bố cục và bản xem trước bố cục mẫu với các vùng ảnh trong suốt.]
-        </div>
-
-        <h3>V. Quản Lý Tài Nguyên</h3>
-        <p>Tài nguyên phục vụ quá trình chụp ảnh, bao gồm:</p>
-        <ul>
-            <li><strong>Khung ảnh (Frame):</strong> Khung trang trí được phát triển từ bố cục khung ảnh, với vùng ảnh trong suốt khớp với bố cục để in.</li>
-            <li><strong>Sticker:</strong> Hình trang trí chi tiết, độ sắc nét cao.</li>
-            <li><strong>Bộ lọc (Filter):</strong> Ảnh LUT định dạng PNG cho hiệu ứng màu.</li>
-            <li><strong>Bộ sưu tập (Collection):</strong> Nhóm các tài nguyên theo chủ đề (ví dụ: “Cưới,” “Lễ hội”) để hiển thị phân nhóm trên máy.</li>
-        </ul>
-        <div class="image-placeholder">
-            [Chỗ dành sẵn cho ảnh: Ảnh chụp màn hình trang quản lý tài nguyên, hiển thị lưới các khung ảnh, sticker, bộ lọc với menu thả xuống để lọc theo bộ sưu tập.]
-        </div>
-
-        <h3>VI. Quản Lý Người Dùng</h3>
-        <p>Mỗi cửa hàng khi đăng ký sẽ được cấp một tài khoản Manager, tài khoản này có thể tạo thêm các tài khoản Manager và Employee cho cửa hàng.</p>
-        <div class="image-placeholder">
-            [Chỗ dành sẵn cho ảnh: Ảnh chụp màn hình trang quản lý người dùng, hiển thị danh sách người dùng với vai trò (Manager/Employee) và tùy chọn thêm/sửa tài khoản.]
-        </div>
-
-        <h3>VII. Phân Quyền</h3>
-        <p>Phân quyền được thực hiện như sau:</p>
-        <ul>
-            <li><strong>Manager:</strong> Toàn quyền truy cập tất cả các chức năng nêu trên.</li>
-            <li><strong>Employee:</strong> Bị hạn chế các chức năng sau:
-                <ul>
-                    <li>Cài đặt máy Photo Booth (cả cài đặt chung và cài đặt riêng cho từng máy).</li>
-                    <li>Toàn bộ chức năng quản lý người dùng.</li>
-                </ul>
-            </li>
+            <li><a href="#overview">1. Tổng Quan Hệ Thống</a></li>
+            <li><a href="#device-management">2. Quản Lý Máy Photo Booth</a></li>
+            <li><a href="#session-config">3. Cấu Hình Phiên Chụp Hình</a></li>
+            <li><a href="#session-management">4. Quản Lý Phiên Chụp Hình</a></li>
+            <li><a href="#frame-layout">5. Quản Lý Frame Layout</a></li>
+            <li><a href="#resources">6. Quản Lý Tài Nguyên</a></li>
+            <li><a href="#user-management">7. Quản Lý Người Dùng</a></li>
+            <li><a href="#permissions">8. Phân Quyền Hệ Thống</a></li>
         </ul>
     </div>
+
+    <section class="section" id="overview">
+        <h2>1. 🏢 Tổng Quan Hệ Thống</h2>
+        
+        <p>Hệ thống Photo Booth được thiết kế để phục vụ việc quản lý và vận hành các máy chụp ảnh tự động tại các cửa hàng. Hệ thống bao gồm hai thành phần chính:</p>
+
+        <h3>🌐 Hệ Thống Quản Lý Web</h3>
+        <p>Giao diện quản lý trực tuyến cho phép quản lý toàn bộ hoạt động của cửa hàng, bao gồm:</p>
+        <ul>
+            <li>Quản lý máy Photo Booth</li>
+            <li>Cấu hình các phiên chụp hình</li>
+            <li>Quản lý tài nguyên (khung ảnh, sticker, filter)</li>
+            <li>Quản lý nhân sự và phân quyền</li>
+        </ul>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Giao diện chính của hệ thống quản lý web, hiển thị dashboard tổng quan với các menu chính và thống kê cơ bản]
+        </div>
+
+        <h3>📱 Ứng Dụng Android Trên Máy Photo Booth</h3>
+        <p>Ứng dụng chạy trên các máy Photo Booth, kết nối với hệ thống quản lý để đồng bộ cấu hình và dữ liệu.</p>
+
+        <h3>🏪 Quản Lý Theo Tenant (Cửa Hàng)</h3>
+        <div class="info">
+            <strong>Lưu ý quan trọng:</strong> Mỗi cửa hàng được quản lý độc lập (tenant), đảm bảo dữ liệu riêng tư và không bị lẫn lộn giữa các cửa hàng khác nhau.
+        </div>
+
+        <h3>👥 Phân Quyền Người Dùng</h3>
+        <table class="status-table">
+            <thead>
+                <tr>
+                    <th>Vai Trò</th>
+                    <th>Mô Tả</th>
+                    <th>Phạm Vi Quản Lý</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Admin</strong></td>
+                    <td>Quản trị viên hệ thống</td>
+                    <td>Toàn bộ hệ thống</td>
+                </tr>
+                <tr>
+                    <td><strong>Manager</strong></td>
+                    <td>Quản lý cửa hàng</td>
+                    <td>Toàn bộ cửa hàng</td>
+                </tr>
+                <tr>
+                    <td><strong>Employee</strong></td>
+                    <td>Nhân viên cửa hàng</td>
+                    <td>Các chức năng cơ bản</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="section" id="device-management">
+        <h2>2. 🖥️ Quản Lý Máy Photo Booth</h2>
+
+        <h3>📲 Tích Hợp Máy Mới</h3>
+        <p>Để tích hợp một máy Photo Booth mới vào hệ thống:</p>
+        <ol>
+            <li>Trên giao diện web quản lý, tạo mã code 6 chữ số</li>
+            <li>Nhập mã code này vào ứng dụng trên máy Photo Booth</li>
+            <li>Máy sẽ được kết nối và đồng bộ với hệ thống</li>
+        </ol>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Màn hình tạo mã code 6 chữ số trên giao diện web quản lý]
+        </div>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Màn hình nhập code trên ứng dụng Android của máy Photo Booth]
+        </div>
+
+        <h3>📊 Thông Tin Quản Lý Máy</h3>
+        <p>Mỗi máy Photo Booth được theo dõi với các thông tin sau:</p>
+        <ul>
+            <li><strong>ID hệ thống:</strong> Mã định danh duy nhất do hệ thống tự động sinh</li>
+            <li><strong>Tên máy:</strong> Có thể chỉnh sửa để dễ quản lý</li>
+            <li><strong>Thông tin phần cứng:</strong> Model, phiên bản Android</li>
+            <li><strong>Thời gian kết nối:</strong> Lần cuối cùng kết nối với máy chủ</li>
+            <li><strong>Số lượng giấy in:</strong> Tồn kho giấy in hiện tại</li>
+        </ul>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Danh sách máy Photo Booth với các thông tin chi tiết như tên, trạng thái, thời gian kết nối]
+        </div>
+
+        <h3>🔄 Trạng Thái Kết Nối</h3>
+        <table class="status-table">
+            <thead>
+                <tr>
+                    <th>Trạng Thái</th>
+                    <th>Mô Tả</th>
+                    <th>Điều Kiện</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span style="color: #28a745;">●</span> <strong>Online</strong></td>
+                    <td>Máy đang hoạt động và kết nối</td>
+                    <td>Có request trong 15 phút gần nhất</td>
+                </tr>
+                <tr>
+                    <td><span style="color: #dc3545;">●</span> <strong>Offline</strong></td>
+                    <td>Máy mất kết nối</td>
+                    <td>Không có request trong 15 phút</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info">
+            <strong>Cơ chế hoạt động:</strong> Máy Photo Booth gửi tín hiệu "heartbeat" mỗi 5 phút. Nếu không nhận được tín hiệu trong 15 phút, hệ thống sẽ chuyển trạng thái máy sang Offline.
+        </div>
+
+        <h3>⚡ Trạng Thái Hoạt Động</h3>
+        <table class="status-table">
+            <thead>
+                <tr>
+                    <th>Trạng Thái</th>
+                    <th>Mô Tả</th>
+                    <th>Khả Năng Hoạt Động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Active</strong></td>
+                    <td>Máy hoạt động bình thường</td>
+                    <td>Có thể sử dụng (cả Online và Offline)</td>
+                </tr>
+                <tr>
+                    <td><strong>Inactive</strong></td>
+                    <td>Manager chủ động vô hiệu hóa</td>
+                    <td>Không thể sử dụng</td>
+                </tr>
+                <tr>
+                    <td><strong>Revoked</strong></td>
+                    <td>Token hết hạn sau 1 ngày offline</td>
+                    <td>Cần khôi phục bằng mã code 6 số</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="warning">
+            <strong>Lưu ý về Token:</strong> Mỗi máy có token riêng với thời hạn 1 ngày. Máy tự động yêu cầu làm mới token mỗi giờ. Nếu offline quá 1 ngày, token hết hạn và máy chuyển sang trạng thái Revoked.
+        </div>
+
+        <h3>⚙️ Cài Đặt Máy</h3>
+        <p>Mỗi máy có thể tùy chỉnh các cấu hình sau:</p>
+        <div class="config-list">
+            <ul>
+                <li><strong>Chức năng thanh toán:</strong> Bật/tắt yêu cầu thanh toán (dùng cho sự kiện miễn phí)</li>
+                <li><strong>Profile màu máy in:</strong> Upload file cấu hình màu sắc cho máy in</li>
+            </ul>
+        </div>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Màn hình cài đặt máy Photo Booth với các tùy chọn cấu hình]
+        </div>
+    </section>
+
+    <section class="section" id="session-config">
+        <h2>3. ⏱️ Cấu Hình Phiên Chụp Hình</h2>
+
+        <p>Hệ thống cho phép cấu hình thời gian cho từng bước trong quy trình chụp ảnh để tối ưu trải nghiệm khách hàng.</p>
+
+        <h3>🎛️ Các Tham Số Cấu Hình</h3>
+        <div class="config-list">
+            <ul>
+                <li><strong>skin_smoothing_strength:</strong> Độ làm mịn da mặt (mặc định: 0 - không xử lý)</li>
+                <li><strong>timeout_frame_layout_selection:</strong> Thời gian lựa chọn layout ảnh (giây)</li>
+                <li><strong>timeout_topup:</strong> Thời gian thanh toán trước khi chụp (giây)</li>
+                <li><strong>timeout_filter_selection:</strong> Thời gian lựa chọn filter (giây)</li>
+                <li><strong>timeout_take_photo:</strong> Thời gian chuẩn bị tạo dáng trước khi chụp (giây)</li>
+                <li><strong>timeout_confirm_photo:</strong> Thời gian xác nhận giữ ảnh hoặc chụp lại (giây)</li>
+                <li><strong>timeout_editor:</strong> Thời gian chỉnh sửa ảnh (giây)</li>
+                <li><strong>timeout_frame_selection:</strong> Thời gian lựa chọn khung ảnh (giây)</li>
+            </ul>
+        </div>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Giao diện cấu hình các tham số thời gian cho phiên chụp hình]
+        </div>
+
+        <div class="highlight">
+            <strong>Quy Trình Chụp Ảnh:</strong> Mỗi ảnh có thể chụp tối đa 3 lần. Khách hàng có thể chọn giữ lại ảnh hoặc chụp lại trong thời gian timeout_confirm_photo.
+        </div>
+
+        <div class="warning">
+            <strong>Lưu ý quan trọng:</strong> Các cài đặt chỉ được cập nhật xuống máy khi máy đó KHÔNG đang trong phiên chụp. Cập nhật sẽ diễn ra sau khi phiên chụp hoàn thành và máy quay về màn hình chờ.
+        </div>
+    </section>
+
+    <section class="section" id="session-management">
+        <h2>4. 📸 Quản Lý Phiên Chụp Hình</h2>
+
+        <h3>📈 Theo Dõi Phiên Chụp</h3>
+        <p>Tất cả phiên chụp hình từ các máy đều được đồng bộ về server để quản lý và theo dõi.</p>
+
+        <table class="status-table">
+            <thead>
+                <tr>
+                    <th>Trạng Thái</th>
+                    <th>Mô Tả</th>
+                    <th>Ý Nghĩa</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>In Progress</strong></td>
+                    <td>Phiên đang diễn ra</td>
+                    <td>Khách hàng đang sử dụng máy</td>
+                </tr>
+                <tr>
+                    <td><strong>Finished</strong></td>
+                    <td>Phiên kết thúc thành công</td>
+                    <td>Khách hàng đã hoàn thành chụp ảnh</td>
+                </tr>
+                <tr>
+                    <td><strong>Canceled</strong></td>
+                    <td>Phiên bị hủy</td>
+                    <td>Khách hàng dừng giữa chừng</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>📋 Thông Tin Phiên Chụp</h3>
+        <p>Mỗi phiên chụp lưu trữ các thông tin sau:</p>
+        <ul>
+            <li><strong>Thời gian bắt đầu:</strong> Timestamp khởi tạo phiên</li>
+            <li><strong>Độ dài phiên:</strong> Tổng thời gian sử dụng</li>
+            <li><strong>Layout đã chọn:</strong> Khung ảnh khách hàng lựa chọn</li>
+            <li><strong>Mã QR:</strong> Để khách hàng quét và tải ảnh về</li>
+            <li><strong>Danh sách ảnh:</strong> Tất cả ảnh đã chụp trong phiên</li>
+        </ul>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Danh sách các phiên chụp hình với thông tin chi tiết và trạng thái]
+        </div>
+
+        <h3>🖨️ Chức Năng In Ảnh Chủ Động</h3>
+        <p>Nhân viên có thể hỗ trợ khách hàng in thêm ảnh khi được yêu cầu:</p>
+        <ol>
+            <li>Chọn phiên chụp từ danh sách</li>
+            <li>Lựa chọn ảnh cần in</li>
+            <li>Nhập số lượng bản in</li>
+            <li>Gửi lệnh in đến máy Photo Booth</li>
+        </ol>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Giao diện chọn ảnh và số lượng in cho chức năng in chủ động]
+        </div>
+
+        <div class="info">
+            <strong>Tiện ích:</strong> Chức năng này rất hữu ích khi khách hàng muốn in thêm ảnh hoặc khi có sự cố trong quá trình in ban đầu.
+        </div>
+    </section>
+
+    <section class="section" id="frame-layout">
+        <h2>5. 🖼️ Quản Lý Frame Layout</h2>
+
+        <h3>📐 Khái Niệm Frame Layout</h3>
+        <p>Frame Layout là khung ảnh cơ bản, chưa có thiết kế, định nghĩa các vùng sẽ in ảnh chụp từ khách hàng.</p>
+
+        <h3>🏷️ Thuộc Tính Frame Layout</h3>
+        <ul>
+            <li><strong>Tên (Name):</strong> Tên gọi của layout</li>
+            <li><strong>Số lượng ảnh (Photos Quantity):</strong> Số ảnh chụp trong layout này</li>
+            <li><strong>Giá (Price):</strong> Giá tiền cho layout này</li>
+            <li><strong>Cắt đôi (Is Cutting Layout):</strong> Layout có được cắt thành 2 ảnh riêng biệt hay không</li>
+            <li><strong>Ảnh preview:</strong> Ảnh mẫu hiển thị cho khách hàng và máy đọc vị trí in</li>
+        </ul>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Form tạo/chỉnh sửa Frame Layout với các trường thông tin]
+        </div>
+
+        <h3>🎨 Yêu Cầu Ảnh Preview</h3>
+        <div class="warning">
+            <strong>Yêu cầu kỹ thuật quan trọng cho ảnh preview:</strong>
+            <ul>
+                <li>Các vùng in ảnh phải là <strong>hình chữ nhật hoàn toàn trong suốt (transparent)</strong></li>
+                <li>Các vùng in ảnh <strong>không được chồng lấn</strong> lên nhau</li>
+                <li>Số lượng vùng in ảnh phải <strong>bằng với Photos Quantity</strong> đã nhập</li>
+                <li>Các vùng khác (viền, trang trí) phải có <strong>màu đặc</strong></li>
+            </ul>
+        </div>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Ví dụ ảnh preview đúng quy cách với các vùng transparent và vùng màu đặc được đánh dấu rõ ràng]
+        </div>
+
+        <div class="info">
+            <strong>Lý do yêu cầu này:</strong> Máy Photo Booth sử dụng ảnh preview để tự động nhận diện vị trí đặt ảnh chụp từ khách hàng vào layout.
+        </div>
+
+        <h3>📊 Danh Sách Frame Layout</h3>
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Danh sách các Frame Layout hiện có với thumbnail, tên, số ảnh, và giá]
+        </div>
+    </section>
+
+    <section class="section" id="resources">
+        <h2>6. 🎭 Quản Lý Tài Nguyên</h2>
+
+        <p>Tài nguyên là tập hợp các file phục vụ quá trình chụp ảnh, bao gồm frame ảnh trang trí, sticker và filter.</p>
+
+        <h3>🖼️ Frame Ảnh Trang Trí</h3>
+        <p>Frame là khung ảnh có thiết kế, được phát triển từ Frame Layout tương ứng:</p>
+        <ul>
+            <li><strong>Vị trí các ô in ảnh</strong> phải giống chính xác với Frame Layout gốc</li>
+            <li><strong>Các ô in ảnh</strong> phải để trong suốt (transparent)</li>
+            <li>Có thể thêm <strong>các yếu tố trang trí</strong> xung quanh</li>
+        </ul>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: So sánh giữa Frame Layout (chỉ có vùng transparent) và Frame trang trí (có thiết kế đẹp mắt)]
+        </div>
+
+        <h3>🌟 Sticker</h3>
+        <p>Sticker dùng để trang trí ảnh, yêu cầu:</p>
+        <ul>
+            <li><strong>Chất lượng cao:</strong> Chi tiết, sắc nét</li>
+            <li><strong>Định dạng:</strong> PNG với background trong suốt</li>
+            <li><strong>Kích thước phù hợp:</strong> Không quá lớn hoặc quá nhỏ</li>
+        </ul>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Thư viện sticker với các loại sticker khác nhau được phân loại]
+        </div>
+
+        <h3>🎨 Filter</h3>
+        <p>Filter là ảnh LUT (Look-Up Table) để tạo hiệu ứng màu sắc:</p>
+        <ul>
+            <li><strong>Định dạng:</strong> PNG</li>
+            <li><strong>Chức năng:</strong> Thay đổi tone màu, độ sáng, độ tương phản</li>
+        </ul>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Danh sách filter với preview hiệu ứng trước và sau khi áp dụng]
+        </div>
+
+        <h3>📁 Collection (Bộ Sưu Tập)</h3>
+        <p>Collection giúp nhóm các tài nguyên theo chủ đề:</p>
+        <ul>
+            <li><strong>Tùy chọn:</strong> Tài nguyên có thể thuộc 1 collection hoặc không</li>
+            <li><strong>Mục đích:</strong> Phân nhóm theo chủ đề (Tết, Noel, sinh nhật, v.v.)</li>
+            <li><strong>Hiển thị:</strong> Tài nguyên được hiển thị theo nhóm trên máy Photo Booth</li>
+        </ul>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Giao diện quản lý Collection với các bộ sưu tập theo chủ đề khác nhau]
+        </div>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Upload tài nguyên mới với tùy chọn chọn Collection]
+        </div>
+
+        <div class="info">
+            <strong>Lợi ích:</strong> Collection giúp khách hàng dễ dàng tìm kiếm và lựa chọn tài nguyên phù hợp với dịp lễ hoặc sở thích cá nhân.
+        </div>
+    </section>
+
+    <section class="section" id="user-management">
+        <h2>7. 👥 Quản Lý Người Dùng</h2>
+
+        <h3>🏪 Tài Khoản Cửa Hàng</h3>
+        <p>Quy trình thiết lập tài khoản cho cửa hàng mới:</p>
+        <ol>
+            <li><strong>Đăng ký dịch vụ:</strong> Cửa hàng liên hệ với công ty</li>
+            <li><strong>Tạo tài khoản Manager:</strong> Hệ thống tạo tài khoản quản lý chính</li>
+            <li><strong>Cấp quyền quản lý:</strong> Manager có toàn quyền quản lý cửa hàng</li>
+        </ol>
+
+        <h3>➕ Tạo Tài Khoản Bổ Sung</h3>
+        <p>Manager có thể tạo thêm các tài khoản khác:</p>
+        <ul>
+            <li><strong>Manager bổ sung:</strong> Có cùng quyền hạn</li>
+            <li><strong>Employee:</strong> Quyền hạn hạn chế</li>
+        </ul>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Form tạo tài khoản người dùng mới với dropdown chọn role]
+        </div>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Danh sách người dùng trong cửa hàng với thông tin role và trạng thái]
+        </div>
+
+        <h3>🔐 Quản Lý Mật Khẩu</h3>
+        <div class="highlight">
+            <strong>Bảo mật:</strong> Hệ thống yêu cầu mật khẩu mạnh và có thể thiết lập chính sách đổi mật khẩu định kỳ.
+        </div>
+    </section>
+
+    <section class="section" id="permissions">
+        <h2>8. 🔒 Phân Quyền Hệ Thống</h2>
+
+        <h3>📊 Ma Trận Phân Quyền</h3>
+        <table class="role-table">
+            <thead>
+                <tr>
+                    <th>Chức Năng</th>
+                    <th>Manager</th>
+                    <th>Employee</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Quản lý máy Photo Booth</strong></td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                </tr>
+                <tr>
+                    <td><strong>Cài đặt máy Photo Booth</strong></td>
+                    <td class="yes">✓</td>
+                    <td class="no">✗</td>
+                </tr>
+                <tr>
+                    <td><strong>Cấu hình phiên chụp</strong></td>
+                    <td class="yes">✓</td>
+                    <td class="no">✗</td>
+                </tr>
+                <tr>
+                    <td><strong>Quản lý phiên chụp hình</strong></td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                </tr>
+                <tr>
+                    <td><strong>In ảnh chủ động</strong></td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                </tr>
+                <tr>
+                    <td><strong>Quản lý Frame Layout</strong></td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                </tr>
+                <tr>
+                    <td><strong>Quản lý tài nguyên</strong></td>
+                    <td class="yes">✓</td>
+                    <td class="yes">✓</td>
+                </tr>
+                <tr>
+                    <td><strong>Quản lý người dùng</strong></td>
+                    <td class="yes">✓</td>
+                    <td class="no">✗</td>
+                </tr>
+                <tr>
+                    <td><strong>Tạo tài khoản</strong></td>
+                    <td class="yes">✓</td>
+                    <td class="no">✗</td>
+                </tr>
+                <tr>
+                    <td><strong>Phân quyền</strong></td>
+                    <td class="yes">✓</td>
+                    <td class="no">✗</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>🚫 Hạn Chế Employee</h3>
+        <div class="warning">
+            <strong>Các chức năng bị hạn chế với Employee:</strong>
+            <ul>
+                <li><strong>Cài đặt máy Photo Booth:</strong> Không thể thay đổi cấu hình phần cứng</li>
+                <li><strong>Cấu hình phiên chụp:</strong> Không thể điều chỉnh timeout và thông số</li>
+                <li><strong>Quản lý người dùng:</strong> Không thể tạo, xóa, sửa tài khoản</li>
+            </ul>
+        </div>
+
+        <h3>🔄 Chuyển Đổi Quyền</h3>
+        <p>Manager có thể:</p>
+        <ul>
+            <li><strong>Nâng cấp:</strong> Chuyển Employee thành Manager</li>
+            <li><strong>Hạ cấp:</strong> Chuyển Manager thành Employee</li>
+            <li><strong>Vô hiệu hóa:</strong> Tạm khóa tài khoản</li>
+        </ul>
+
+        <div class="image-placeholder">
+            [HÌNH ẢNH CẦN CHỤP: Giao diện chỉnh sửa quyền hạn người dùng với dropdown thay đổi role]
+        </div>
+
+        <div class="info">
+            <strong>Bảo mật:</strong> Mọi thao tác thay đổi quyền đều được ghi log để kiểm tra và truy vết.
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>🎯 Kết Luận</h2>
+        
+        <p>Hệ thống Photo Booth cung cấp giải pháp quản lý toàn diện cho việc vận hành các máy chụp ảnh tự động. Với giao diện thân thiện và phân quyền rõ ràng, hệ thống giúp:</p>
+        
+        <ul>
+            <li><strong>Tối ưu hóa quy trình:</strong> Quản lý hiệu quả từ xa tất cả máy Photo Booth</li>
+            <li><strong>Nâng cao trải nghiệm:</strong> Cấu hình linh hoạt phù hợp với từng sự kiện</li>
+            <li><strong>Quản lý tài nguyên:</strong> Tổ chức và phân loại frame, sticker, filter một cách khoa học</li>
+            <li><strong>Bảo mật dữ liệu:</strong> Phân quyền rõ ràng và quản lý riêng biệt cho từng cửa hàng</li>
+        </ul>
+
+        <div class="highlight">
+            <strong>Hỗ trợ kỹ thuật:</strong> Nếu gặp khó khăn trong quá trình sử dụng, vui lòng liên hệ bộ phận hỗ trợ kỹ thuật để được trợ giúp kịp thời.
+        </div>
+    </section>
+
+    <footer style="text-align: center; margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px; color: #6c757d;">
+        <p><strong>Tài liệu hướng dẫn sử dụng hệ thống Photo Booth</strong></p>
+        <p>Phiên bản 1.0 - Cập nhật lần cuối: <span id="current-date"></span></p>
+        <script>
+            document.getElementById('current-date').textContent = new Date().toLocaleDateString('vi-VN');
+        </script>
+    </footer>
 </body>
 </html>
-```
